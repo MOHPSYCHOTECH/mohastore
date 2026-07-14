@@ -24,17 +24,17 @@
     <li><a href="blog.html">Blog</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="contact.html">Contact</a></li>
-    <li id="lg-bag"><a class="active" href="cart.html"><i class="fas fa-shopping-cart"></i></a></li>
+    <li id="lg-bag"><a href="cart.html"><i class="fas fa-shopping-cart"></i></a></li>
     <a href="#" id="close"><i class="fas fa-times"></i></a>
      </ul>
-  </div>
+     </div>
     <div id="mobile">
       <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
       <i id="bar" class="fas fa-outdent"></i>
     </div>
   </section>
 
-    <section id="cart" class="section-p1">
+   <section id="cart" class="section-p1">
     <table width="100%">
         <thead>
             <tr>
@@ -46,43 +46,65 @@
                 <td>Subtotal</td>
             </tr>
         </thead>
-        <!-- Give this tbody an ID and remove the hardcoded <tr> rows -->
+        <!-- JavaScript will populate rows inside this tbody element -->
         <tbody id="cart-items-container">
-            <!-- Dynamic items will be injected here via JavaScript -->
+            <!-- Dynamic items go here -->
         </tbody>
     </table>
 </section>
 
-    <section id="cart-add" class="section-p1">
-    <!-- 1. The Coupon Column -->
-    <div id="coupon">
-        <h3>Apply Coupon</h3>
-        <div class="coupon-form">
-            <input type="text" placeholder="Enter Your Coupon">
-            <button class="normal">Apply</button>
-        </div>
-    </div> <!-- Cleaned up and closed #coupon properly here -->
-
-    <!-- 2. The Subtotal Column (Now correctly outside #coupon) -->
+<section id="cart-add" class="section-p1">
     <div id="subtotal">
         <h3>Cart Totals</h3>
         <table>
             <tr>
                 <td>Cart Subtotal</td>
-                <td>Ksh 5,900</td>
+                <td id="cart-subtotal">Ksh 0</td>
             </tr>
             <tr>
-                <td>Shipping</td>
-                <td>Free</td>
+                <td>Shipping (10%)</td>
+                <td id="cart-shipping">Ksh 0</td>
             </tr>
             <tr>
                 <td><strong>Total</strong></td>
-                <td><strong>Ksh 10,000</strong></td>
+                <td><strong id="cart-total-final">Ksh 0</strong></td>
             </tr>
         </table>
-
-        <button class="normal">Proceed to checkout</button>
+        <!-- 1. Added id="proceed-btn" to listen for the click event -->
+        <button class="normal" id="proceed-btn">Proceed to checkout</button>
     </div>
+</section>
+
+<!-- 2. NEW CHECKOUT MODAL FORM (Hidden by default) -->
+<div id="checkout-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <span class="close-modal" id="close-checkout">&times;</span>
+        <h2>Delivery & Payment Details</h2>
+        <form id="checkout-form">
+            <div class="form-group">
+                <label for="cust-name">Full Name</label>
+                <input type="text" id="cust-name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label for="cust-location">Delivery Location (Nairobi, Kasarani, etc.)</label>
+                <input type="text" id="cust-location" placeholder="e.g. Kasarani, Aqua Plaza, Rm 4" required>
+            </div>
+            <div class="form-group">
+                <label for="cust-phone">M-Pesa Phone Number</label>
+                <input type="tel" id="cust-phone" placeholder="e.g. 0712345678 or 254712345678" required>
+                <small>The STK PIN Prompt will be sent to this number.</small>
+            </div>
+            <div class="payment-preview">
+                <p>Total Payable: <strong id="modal-total-amount">Ksh 0</strong></p>
+            </div>
+            <button type="submit" class="normal pay-btn" id="pay-now-btn">Pay via M-Pesa (STK Push)</button>
+        </form>
+        <!-- Real-time payment status loader -->
+        <div id="payment-status" style="display:none; text-align:center; margin-top: 15px;">
+            <p id="status-text" style="font-weight: 600; color: #088178;"></p>
+        </div>
+    </div>
+</div>
 </section>
 
    <footer class="section-p1">
